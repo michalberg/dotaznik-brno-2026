@@ -15,6 +15,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Dotazník skončil, nové odpovědi se už neukládají.
+http_response_code(410);
+echo json_encode(['error' => 'Dotazník už neběží'], JSON_UNESCAPED_UNICODE);
+exit;
+
 $input = json_decode(file_get_contents('php://input'), true);
 
 if (!$input || empty($input['uuid'])) {

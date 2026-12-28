@@ -1,13 +1,16 @@
 <?php
 session_start();
 
-$PASSWORD = 'ODSTRANENO';
+// Otisk hesla (password_hash) leží mimo web i mimo git. Bez něj je administrace zamčená.
+$HASH_FILE = __DIR__ . '/../admin-heslo.hash';
+$HASH = is_readable($HASH_FILE) ? trim((string)file_get_contents($HASH_FILE)) : '';
 $DB_PATH  = __DIR__ . '/../dotaznik.db';
 
 // ── Přihlášení ────────────────────────────────────────────────────
 if (isset($_POST['password'])) {
-    if ($_POST['password'] === $PASSWORD) {
-        $_SESSION['admin'] = true;
+    if ($HASH !== '' && is_string($_POST['password']) && password_verify($_POST['password'], $HASH)) {
+        session_regenerate_id(true);
+        $_SESSION['admin_otisk'] = $HASH;
     } else {
         $loginError = true;
     }
@@ -17,7 +20,7 @@ if (isset($_GET['logout'])) {
     header('Location: admin.php');
     exit;
 }
-if (empty($_SESSION['admin'])) {
+if ($HASH === '' || ($_SESSION['admin_otisk'] ?? '') !== $HASH) {
     ?><!DOCTYPE html>
 <html lang="cs">
 <head>
