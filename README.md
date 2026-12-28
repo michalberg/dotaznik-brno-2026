@@ -70,4 +70,4 @@ Pak otevřít http://127.0.0.1:8000/. Pro test admin/save je třeba mít zapisov
 - Databázový soubor `dotaznik.db` patří **mimo webový kořen** (`../dotaznik.db`) — viz cesty v `save.php` a `admin.php`.
 - `save.php` má CORS hlavičku omezenou na `https://jakebrno.cz`.
 - Administrace je od 28. 12. 2026 zamčená. Odemkne ji otisk hesla (výstup PHP funkce `password_hash`) v souboru `admin-heslo.hash` o úroveň nad `public_html`. Heslo ani otisk nepatří do gitu.
-- Dotazník od 28. 12. 2026 neběží: `index.html` je jen oznámení a `save.php` nové odpovědi odmítá (410). Původní podoba je v historii gitu (commit ea44609).
+- Dotazník od 28. 12. 2026 neběží: `index.html` je jen oznámení a `save.php` nové odpovědi odmítá (410). Původní podoba je v historii gitu (commit f82d70c).
